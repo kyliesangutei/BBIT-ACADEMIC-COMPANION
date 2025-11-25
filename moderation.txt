@@ -1,0 +1,26 @@
+<?php
+require 'db.php';
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $action = $_POST['action'] ?? '';
+    $file = $_POST['file'] ?? '';
+    $reason = $_POST['reason'] ?? '';
+
+    if ($action === 'reject') {
+        $stmt = $conn->prepare("UPDATE uploads SET status='rejected', reason=? WHERE file_name=?");
+        $stmt->execute([$reason, $file]);
+
+        echo json_encode(["success" => true]);
+        exit;
+    }
+
+    if ($action === 'approve') {
+        $stmt = $conn->prepare("UPDATE uploads SET status='approved', reason=NULL WHERE file_name=?");
+        $stmt->execute([$file]);
+
+        echo json_encode(["success" => true]);
+        exit;
+    }
+}
+
+echo json_encode(["success" => false]);

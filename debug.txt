@@ -1,0 +1,9 @@
+Array
+(
+    [unit_code] => BBIT 316
+    [title] => CAT 1
+    [event_type] => CAT
+    [event_date] => 2025-10-31
+    [year] => 4
+    [semester] => 2
+)
